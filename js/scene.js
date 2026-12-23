@@ -32,14 +32,9 @@
       <rect width="320" height="900" fill="url(#dg)"/>${arch(0, '#eed7a4')}${arch(13, '#e2c1b4')}<g filter="url(#emb)">${S.map(a => sprig(...a, 'em')).join('')}</g>
       <path d="M312 70V900" stroke="#e8cfa0" stroke-width="2"/><rect x="316.500" width="3.500" height="900" fill="#cf9f74"/>`, 'preserveAspectRatio="xMaxYMid slice"');
   }
-  function plaque() {
-    const half = (k, o) => { const f = (x, y) => `${180 + k * (180 - x) * -1 + 0} ${y}`; return ''; };
-    const P = o => { const L = 8 + o, T = 8 + o, B = 192 - o, w = 344 - 2 * o;
-      const a = [[180, T], [150, T + 12], [110, T + 2], [66, T + 6], [44, T + 34]], d = [`M180 ${T}`, `C168 ${T + 13} 150 ${T + 12} 128 ${T + 8}`, `C92 ${T} 58 ${T + 8} 48 ${T + 36}`, `C24 ${T + 36} ${L + 2} ${T + 52} ${L + 10} ${T + 72}`, `C${L - 4} ${T + 82} ${L - 4} ${B - 82} ${L + 10} ${B - 72}`, `C${L + 2} ${B - 52} 24 ${B - 36} 48 ${B - 36}`, `C58 ${B - 8} 92 ${B} 128 ${B - 8}`, `C150 ${B - 12} 168 ${B - 13} 180 ${B}`];
-      const r = [`C192 ${B - 13} 210 ${B - 12} 232 ${B - 8}`, `C268 ${B} 302 ${B - 8} 312 ${B - 36}`, `C336 ${B - 36} ${358 - L} ${B - 52} ${350 - L} ${B - 72}`, `C${364 - L} ${B - 82} ${364 - L} ${T + 82} ${350 - L} ${T + 72}`, `C${358 - L} ${T + 52} 336 ${T + 36} 312 ${T + 36}`, `C302 ${T + 8} 268 ${T} 232 ${T + 8}`, `C210 ${T + 12} 192 ${T + 13} 180 ${T}Z`];
-      return d.concat(r).join(''); };
-    const tw = y => `${sprig(172, y, 184, 72, 4, .36, 'tw')}<g transform="translate(360 0) scale(-1 1)">${sprig(172, y, 184, 72, 4, .36, 'tw')}</g>`;
-    return svg(360, 200, `<defs><radialGradient id="pg"><stop offset="0" stop-color="#fff6f2"/><stop offset=".7" stop-color="#fbebe5"/><stop offset="1" stop-color="#f4dbd3"/></radialGradient></defs><path d="${P(0)}" fill="url(#pg)" stroke="#d9ac80" stroke-width="6"/><path d="${P(12)}" fill="none" stroke="#ecc5bb" stroke-width="1.6"/>${tw(36)}${tw(170)}`);
+  function plaque() { /* round scalloped medallion that holds the logo */
+    const ring = (r, n = 20) => { let d = ''; for (let i = 0; i <= n; i++) { const a = i / n * 2 * Math.PI - Math.PI / 2, x = (200 + r * Math.cos(a)).toFixed(1), y = (200 + r * Math.sin(a)).toFixed(1), q = r * Math.sin(Math.PI / n) * 1.12; d += i ? `A${q} ${q} 0 0 1 ${x} ${y}` : `M${x} ${y}`; } return d + 'Z'; };
+    return svg(400, 400, `<defs><radialGradient id="pg"><stop offset="0" stop-color="#fffdf8"/><stop offset=".78" stop-color="#fffaf4"/><stop offset="1" stop-color="#f8e2da"/></radialGradient></defs><path d="${ring(176)}" fill="url(#pg)" stroke="#d9ac80" stroke-width="6"/><path d="${ring(163)}" fill="none" stroke="#ecc5bb" stroke-width="1.600"/>`);
   }
 
   function valance() {
